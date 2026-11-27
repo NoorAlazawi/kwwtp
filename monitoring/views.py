@@ -198,6 +198,18 @@ def reading_list(request):
         sel = int(sel)
     else:
         sel = None
+    # تصفية بالتاريخ (من / إلى)
+    def _pd(s):
+        try:
+            return _date.fromisoformat(s)
+        except (ValueError, TypeError):
+            return None
+    date_from = _pd(request.GET.get("start"))
+    date_to = _pd(request.GET.get("end"))
+    if date_from:
+        qs = qs.filter(date__gte=date_from)
+    if date_to:
+        qs = qs.filter(date__lte=date_to)
     qs = qs.order_by("-date")
     total = qs.count()
 
@@ -215,12 +227,20 @@ def reading_list(request):
         "svi":     [float(r.metric.svi) if getattr(r, "metric", None) else None for r in chart_src],
         "flow":    [float(r.flow_q) for r in chart_src],
     }
-    # سلسلة استعلام للحفاظ على فلتر الحوض عند تغيير الصفحة
-    base_qs = f"clarifier={sel}&" if sel else ""
+    # سلاسل الاستعلام للحفاظ على الفلاتر (الحوض + التاريخ) عند التنقّل
+    dparts = []
+    if date_from: dparts.append(f"start={date_from.isoformat()}")
+    if date_to:   dparts.append(f"end={date_to.isoformat()}")
+    date_qs = "&".join(dparts)
+    bparts = ([f"clarifier={sel}"] if sel else []) + dparts
+    base_qs = ("&".join(bparts) + "&") if bparts else ""
     return render(request, "monitoring/reading_list.html", {
         "readings": readings, "clarifiers": clarifiers, "sel": sel,
         "chart": chart, "count": total,
         "page_obj": page_obj, "base_qs": base_qs,
+        "date_from": date_from.isoformat() if date_from else "",
+        "date_to": date_to.isoformat() if date_to else "",
+        "date_qs": date_qs,
     })
 
 

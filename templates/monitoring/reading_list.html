@@ -21,14 +21,23 @@
 <div class="rl-filter glass">
   <span class="rlf-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg> {% trans "تصفية حسب الحوض" %}</span>
   <div class="rlf-chips">
-    <a href="{% url 'reading_list' %}" class="chip {% if not sel %}on{% endif %}">{% trans "الكل" %}</a>
+    <a href="?{{ date_qs }}" class="chip {% if not sel %}on{% endif %}">{% trans "الكل" %}</a>
     {% for c in clarifiers %}
-    <a href="?clarifier={{ c.number }}" class="chip {% if sel == c.number %}on{% endif %}" style="--cc:{{ c.ui_color }}">
+    <a href="?clarifier={{ c.number }}{% if date_qs %}&{{ date_qs }}{% endif %}" class="chip {% if sel == c.number %}on{% endif %}" style="--cc:{{ c.ui_color }}">
       <span class="cdot" style="background:{{ c.ui_color }}"></span>{{ c.label }}
     </a>
     {% endfor %}
   </div>
 </div>
+
+<form method="get" class="rl-filter glass rl-datefilter" id="rlDateForm">
+  {% if sel %}<input type="hidden" name="clarifier" value="{{ sel }}">{% endif %}
+  <span class="rlf-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {% trans "تصفية بالتاريخ" %}</span>
+  <label class="rldf-field"><span>{% trans "من" %}</span><input type="date" name="start" value="{{ date_from }}" class="ginput"></label>
+  <label class="rldf-field"><span>{% trans "إلى" %}</span><input type="date" name="end" value="{{ date_to }}" class="ginput"></label>
+  <button type="submit" class="btn btn-primary">{% trans "تطبيق" %}</button>
+  {% if date_from or date_to %}<a href="?{% if sel %}clarifier={{ sel }}{% endif %}" class="btn btn-ghost">{% trans "مسح" %}</a>{% endif %}
+</form>
 
 {% if readings %}
 <div class="card glass rl-chartcard">
@@ -131,7 +140,7 @@
 {% else %}
 <div class="card glass empty">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 12l2 2 4-4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>
-  <p>{% trans "لا توجد قراءات بعد لهذا الحوض. ابدأ بإضافة قراءة جديدة." %}</p>
+  <p>{% trans "لا توجد قراءات مطابقة للتصفية الحالية." %}</p>
   <button type="button" class="btn btn-primary js-new-reading" style="margin-top:12px">{% trans "قراءة جديدة" %}</button>
 </div>
 {% endif %}
@@ -153,6 +162,9 @@
 .rl-del-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#e35d75,#b11232);color:#fff;border:none}
 .rl-del-btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.25)}
 .rl-check,#rlCheckAll{width:17px;height:17px;cursor:pointer;accent-color:#1f2a78}
+.rl-datefilter .rldf-field{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink-2);flex:none}
+.rl-datefilter input.ginput{width:auto;padding:9px 12px;border-radius:11px;font-size:13px}
+.rl-datefilter .btn{padding:9px 18px;font-size:13px}
 </style>
 {{ chart|json_script:"rlData" }}
 {% endblock %}
