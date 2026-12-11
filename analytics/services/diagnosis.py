@@ -53,6 +53,52 @@ TEXTS = {
 }
 
 
+# الإجراءات بالإنجليزية (تُعرض عند اختيار اللغة الإنجليزية)
+ACTIONS_EN = {
+    "MLSS": {
+        "normal": "Routine monitoring of MLSS concentration.",
+        "underloaded": "Review waste activated sludge (WAS) rate and return ratio.",
+        "warning": "Adjust WAS wasting and monitor the trend.",
+        "critical": "Review WAS wasting and basin loading immediately.",
+    },
+    "SVI": {
+        "normal": "Routine monitoring of sludge settling.",
+        "underloaded": "Monitor sludge age and MLSS concentration.",
+        "warning": "Check settleability and monitor the SVI trend.",
+        "critical": "Investigate settling failure and examine the sludge microscopically.",
+    },
+    "SBD": {
+        "normal": "Routine monitoring of the sludge blanket.",
+        "underloaded": "Check the sludge withdrawal rate; avoid over-wasting.",
+        "warning": "Increase monitoring and verify sludge withdrawal performance.",
+        "critical": "Inspect the sludge withdrawal system and remove excess buildup.",
+    },
+    "SOR": {
+        "normal": "Routine monitoring of hydraulic loading.",
+        "underloaded": "Verify the flow and the number of basins in service.",
+        "warning": "Monitor the loading and verify flow distribution.",
+        "critical": "Verify the flow and distribution immediately.",
+    },
+    "SLR": {
+        "normal": "Routine monitoring of solids loading.",
+        "underloaded": "Verify influent TSS and RAS concentration.",
+        "warning": "Monitor the loading and sludge inventory.",
+        "critical": "Inspect the loading and sludge inventory immediately.",
+    },
+    "RAS": {
+        "normal": "Routine monitoring of RAS.",
+        "underloaded": "Increase return sludge flow and review sludge inventory.",
+        "warning": "Review the RAS flow setting and sludge inventory.",
+        "critical": "Inspect excess RAS flow and pump operation.",
+    },
+    "HRT": {
+        "normal": "Routine hydraulic monitoring.",
+        "warning": "Verify the flow and basin operating configuration.",
+        "critical": "Verify the flow, effective volume and number of basins.",
+    },
+}
+
+
 def classify(value: float, ref: ParameterReference) -> str:
     v = float(value)
     L, U = float(ref.lower_limit), float(ref.upper_limit)

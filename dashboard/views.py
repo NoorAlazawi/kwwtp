@@ -2,7 +2,7 @@ import json
 from datetime import timedelta
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, get_language
 from monitoring.models import DailyReading, Clarifier
 
 CIRC = 276.46
@@ -79,7 +79,20 @@ def dashboard(request):
     m = getattr(latest, "metric", None)
     s = getattr(latest, "scores", None)
     swd = float(clarifier.side_water_depth) or 4.0
-    diagnoses = latest.diagnoses.select_related("parameter").all()
+    diagnoses = list(latest.diagnoses.select_related("parameter").all())
+    from analytics.services.diagnosis import ACTIONS_EN
+    _en = (get_language() or "")[:2] == "en"
+    _STAT_EN = {"normal": "Normal", "underloaded": "Warning",
+                "warning": "Warning", "critical": "Critical"}
+    for _d in diagnoses:
+        if _en:
+            _d.name_disp = _d.parameter.name_en or _d.parameter.name_ar
+            _d.status_disp = _STAT_EN.get(_d.status, _d.status)
+            _d.action_disp = ACTIONS_EN.get(_d.parameter.code, {}).get(_d.status) or _d.action
+        else:
+            _d.name_disp = _d.parameter.name_ar
+            _d.status_disp = _d.get_status_display()
+            _d.action_disp = _d.action
     raw_alarms = latest.alarms.select_related("parameter").filter(acknowledged=False)
 
     # تنبيهات مع التغذية الرجعية (تنبؤ بالحلول عند تكرار المؤشرات)

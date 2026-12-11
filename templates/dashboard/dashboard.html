@@ -269,10 +269,10 @@
     <h3>{% trans "التشخيص الذكي" %}</h3><p class="cap">{% trans "آخر يوم — حالة كل مؤشر والإجراء الموصى به" %}</p>
     <table class="diag"><thead><tr><th>{% trans "المؤشر" %}</th><th>{% trans "القيمة" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "الإجراء" %}</th></tr></thead><tbody>
       {% for d in diagnoses %}{% if d.parameter.code != "TSSe" %}<tr>
-        <td class="p">{{ d.parameter.name_ar }}<div style="font-size:10px;color:var(--ink-3)">{{ d.parameter.code }}</div></td>
+        <td class="p">{{ d.name_disp }}<div style="font-size:10px;color:var(--ink-3)">{{ d.parameter.code }}</div></td>
         <td class="v">{% if d.parameter.code == "SVI" or d.parameter.code == "SOR" or d.parameter.code == "SLR" or d.parameter.code == "HRT" %}{{ d.value|floatformat:0 }}{% else %}{{ d.value|floatformat:"2u" }}{% endif %} <span style="font-size:10px;color:var(--ink-3)">{{ d.parameter.unit }}</span></td>
-        <td><span class="badge {{ d.status }}">{{ d.get_status_display }}</span></td>
-        <td style="color:var(--ink-2);line-height:1.5">{{ d.action }}</td>
+        <td><span class="badge {{ d.status }}">{{ d.status_disp }}</span></td>
+        <td style="color:var(--ink-2);line-height:1.5">{{ d.action_disp }}</td>
       </tr>{% endif %}{% endfor %}
     </tbody></table>
   </div>
