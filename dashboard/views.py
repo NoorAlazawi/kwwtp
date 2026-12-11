@@ -109,6 +109,9 @@ def dashboard(request):
             "pk": a.pk, "level": a.level, "get_level_display": a.get_level_display(),
             "parameter": a.parameter, "action": a.action, "value": a.value,
             "status": st,
+            "name_disp": (a.parameter.name_en or a.parameter.name_ar) if _en else a.parameter.name_ar,
+            "level_disp": ({"warning": "Warning", "critical": "Critical"}.get(a.level) or a.get_level_display()) if _en else a.get_level_display(),
+            "action_disp": (ACTIONS_EN.get(a.parameter.code, {}).get(st) or a.action) if _en else a.action,
             "learned": bool(rule and rule.edited),          # حل مُتعلّم (عدّله المشغّل)
             "confirmed": rule.times_confirmed if rule else 0,  # مرّات التأكيد (تغذية رجعية)
             "recurrence": recurrence,                        # تكرار النمط

@@ -8,6 +8,7 @@ from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils.translation import get_language
 from django.views.decorators.http import require_POST
 from .forms import DailyReadingForm, BulkReadingForm
 from .models import DailyReading, Clarifier
@@ -60,6 +61,7 @@ def alarm_summary(readings):
 def reading_form(request):
     """يُرجع جسم النافذة المنبثقة. بلا pk = إدخال جماعي لكل الأحواض · مع pk = تعديل قراءة واحدة."""
     pk = request.GET.get("pk")
+    _en = (get_language() or "")[:2] == "en"
     if pk:
         instance = get_object_or_404(DailyReading, pk=pk)
         form = DailyReadingForm(instance=instance)
@@ -67,7 +69,8 @@ def reading_form(request):
         return JsonResponse({
             "html": html, "mode": "edit",
             "action": reverse("reading_edit", args=[instance.pk]),
-            "title": f"تعديل قراءة — {instance.clarifier.label} · {instance.date}",
+            "title": (f"Edit reading — {instance.clarifier.label} · {instance.date}" if _en
+                      else f"تعديل قراءة — {instance.clarifier.label} · {instance.date}"),
         })
     # إدخال جماعي — الأحواض العاملة فقط (المتوقّفة مستثناة)
     form = BulkReadingForm()
@@ -77,7 +80,8 @@ def reading_form(request):
     return JsonResponse({
         "html": html, "mode": "bulk",
         "action": reverse("reading_bulk_create"),
-        "title": "إدخال قراءة يومية جديدة — كل الأحواض",
+        "title": ("New daily reading — all basins" if _en
+                  else "إدخال قراءة يومية جديدة — كل الأحواض"),
     })
 
 

@@ -282,13 +282,13 @@
     <div class="alarm {{ a.level }}">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
       <div class="txt">
-        <b>{{ a.parameter.name_ar }} — {{ a.get_level_display }}</b>
+        <b>{{ a.name_disp }} — {{ a.level_disp }}</b>
         <div class="alarm-tags">
           {% if a.learned %}<span class="atag learned" title="{% trans "حل مُتعلّم من تعديلات سابقة (تغذية رجعية)" %}">◆ {% trans "حل مُتعلّم" %}{% if a.confirmed %} · {% trans "أُكّد" %} {{ a.confirmed }}×{% endif %}</span>{% endif %}
           {% if a.recurrence > 1 %}<span class="atag recur" title="{% trans "عدد مرّات تكرار هذا النمط في السجلّ" %}">↻ {% trans "تكرّر" %} {{ a.recurrence }} {% trans "مرة" %}</span>{% endif %}
         </div>
         <form method="post" action="{% url 'alarm_edit' a.pk %}" class="alarm-edit">{% csrf_token %}
-          <input type="text" name="action" value="{{ a.action }}" class="alarm-input" maxlength="1000" title="{% trans "عدّل الحل ثم احفظ — سيُطبَّق تلقائياً كلما تكرّر هذا النمط (تنبؤ بالحلول)" %}">
+          <input type="text" name="action" value="{{ a.action_disp }}" class="alarm-input" maxlength="1000" title="{% trans "عدّل الحل ثم احفظ — سيُطبَّق تلقائياً كلما تكرّر هذا النمط (تنبؤ بالحلول)" %}">
           <button type="submit" class="alarm-save" title="{% trans "حفظ الحل (تغذية رجعية: يُطبَّق على كل الحالات المشابهة الحالية والمستقبلية)" %}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
           </button>
