@@ -102,7 +102,6 @@ def get_rule(ref, status):
 def run_diagnosis(reading, metric):
     values = {
         "MLSS": reading.mlss,
-        "TSSe": reading.tss_out,
         "SVI": metric.svi,
         "SBD": reading.sludge_blanket,
         "SOR": metric.sor,

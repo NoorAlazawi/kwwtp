@@ -12,22 +12,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0c1622; --card:rgba(22,38,52,.55); --line:rgba(120,150,190,.14);
-  --ink:#eaf2fb; --ink2:#9fb4ce; --ink3:#6f879f;
-  --accent:#e0812f; --accentD:#c76a1d;
-  --green:#34d39a; --amber:#f5b64a; --red:#ff6f8b; --blue:#5aa8e0;
+  --bg:#eef2f8; --card:#ffffff; --line:rgba(31,42,120,.10);
+  --ink:#2d3e55; --ink2:#5a6d86; --ink3:#8a9bb2;
+  --accent:#bf5a20; --accentD:#a74a16;
+  --green:#28b487; --amber:#e8a020; --red:#e35d75; --blue:#4a90d9;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Cairo',sans-serif;color:var(--ink);min-height:100vh;padding:18px;
   background:
-    radial-gradient(1100px 500px at 85% -10%, rgba(224,129,47,.10), transparent 60%),
-    radial-gradient(900px 500px at 0% 110%, rgba(31,42,120,.18), transparent 60%),
-    linear-gradient(160deg,#0a1420,#0c1622 55%,#0e1d2b)}
+    radial-gradient(1100px 500px at 85% -10%, rgba(191,90,32,.07), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, rgba(31,42,120,.06), transparent 60%),
+    linear-gradient(160deg,#eef2f8,#e6ecf5 55%,#eaf0f8)}
 
 .mon-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
   padding:14px 20px;border-radius:18px;margin-bottom:16px;
-  background:linear-gradient(180deg,rgba(26,44,60,.7),rgba(14,28,40,.55));
-  border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:0 16px 44px rgba(0,0,0,.35)}
+  background:linear-gradient(180deg,#ffffff,#f4f7fb);
+  border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(31,42,120,.08)}
 .mon-brand{display:flex;align-items:center;gap:13px}
 .mon-logo{width:52px;height:52px;border-radius:13px;flex:none;background:#fff;padding:4px;
   display:grid;place-items:center;box-shadow:0 0 22px rgba(224,129,47,.3)}
@@ -52,12 +52,12 @@ body{font-family:'Cairo',sans-serif;color:var(--ink);min-height:100vh;padding:18
 /* شريط التاريخ والأدوات */
 .mon-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
   padding:11px 18px;border-radius:16px;margin-bottom:16px;
-  background:rgba(18,32,46,.5);border:1px solid var(--line)}
+  background:#ffffff;border:1px solid var(--line)}
 .mon-date{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mon-date label{font-size:12.5px;font-weight:700;color:var(--ink2);display:inline-flex;align-items:center;gap:7px}
 .mon-date label svg{width:16px;height:16px;color:var(--accent)}
 .mon-date input{font-family:'Oxanium';font-weight:700;font-size:14px;color:var(--ink);
-  background:rgba(10,20,30,.6);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color-scheme:dark}
+  background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color-scheme:light}
 .mon-date .today-btn{padding:8px 13px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;
   text-decoration:none;color:var(--accent);background:rgba(224,129,47,.12);border:1px solid rgba(224,129,47,.3)}
 .mon-sum{display:flex;gap:9px;flex-wrap:wrap;font-size:12px;font-weight:700}
@@ -66,7 +66,7 @@ body{font-family:'Cairo',sans-serif;color:var(--ink);min-height:100vh;padding:18
 .mon-tools{display:flex;gap:8px}
 .mon-btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;text-decoration:none;
   padding:8px 13px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;color:var(--ink2);
-  background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.15s}
+  background:#f4f7fb;border:1px solid var(--line);transition:.15s}
 .mon-btn:hover{color:var(--ink);border-color:rgba(224,129,47,.4)}
 .mon-btn svg{width:15px;height:15px}
 
@@ -75,9 +75,9 @@ body{font-family:'Cairo',sans-serif;color:var(--ink);min-height:100vh;padding:18
 @media (max-width:1250px){.basin-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.basin-grid{grid-template-columns:1fr}}
 .bcard{padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);
-  backdrop-filter:blur(6px);box-shadow:0 12px 32px rgba(0,0,0,.28);position:relative;overflow:hidden}
+  backdrop-filter:blur(6px);box-shadow:0 10px 26px rgba(31,42,120,.08);position:relative;overflow:hidden}
 .bcard::before{content:"";position:absolute;top:0;inset-inline-start:0;width:5px;height:100%;background:var(--bc)}
-.bcard.s-critical{box-shadow:0 0 0 1.5px rgba(255,111,139,.5), 0 12px 32px rgba(0,0,0,.3)}
+.bcard.s-critical{box-shadow:0 0 0 1.5px rgba(227,93,117,.55), 0 10px 26px rgba(227,93,117,.15)}
 .bc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .bc-name{font-family:'Oxanium';font-weight:800;font-size:19px;color:var(--bc)}
 .bc-right{display:flex;align-items:center;gap:8px}
@@ -97,15 +97,15 @@ body{font-family:'Cairo',sans-serif;color:var(--ink);min-height:100vh;padding:18
 
 .bc-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:12px}
 .bc-metrics div{display:flex;align-items:baseline;justify-content:space-between;
-  padding:7px 11px;border-radius:10px;background:rgba(10,20,30,.4);font-size:12px}
+  padding:7px 11px;border-radius:10px;background:#f1f5fa;font-size:12px}
 .bc-metrics span{color:var(--ink3);font-weight:600}
 .bc-metrics b{font-family:'Oxanium';font-weight:700;color:var(--ink)}
 .bc-blanket{display:flex;align-items:center;gap:7px;justify-content:center;padding:8px;border-radius:10px;
-  font-size:12px;font-weight:700;background:rgba(10,20,30,.4)}
+  font-size:12px;font-weight:700;background:#f1f5fa}
 .bc-blanket .d{width:9px;height:9px;border-radius:50%}
 .bc-op{margin-top:11px;display:flex;align-items:center;gap:9px}
 .bc-op .lbl{font-size:11px;color:var(--ink3);font-weight:600;white-space:nowrap}
-.bc-op .bar{flex:1;height:7px;border-radius:5px;background:rgba(10,20,30,.6);overflow:hidden}
+.bc-op .bar{flex:1;height:7px;border-radius:5px;background:#e3e9f2;overflow:hidden}
 .bc-op .fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accentD),var(--accent))}
 .bc-op .v{font-family:'Oxanium';font-weight:800;font-size:14px;color:var(--accent)}
 .bc-empty{text-align:center;color:var(--ink3);padding:36px 0;font-size:13px}
